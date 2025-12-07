@@ -1,0 +1,216 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #0a1e3d, #1a3a5c);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+h1 {
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.candles-container {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.candle {
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+}
+
+.candle:hover {
+    transform: scale(1.05);
+}
+
+.flame-container {
+    position: relative;
+    width: 40px;
+    height: 60px;
+    margin: 0 auto 5px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.flame {
+    width: 30px;
+    height: 45px;
+    background: linear-gradient(to top, #ff6b00, #ffaa00, #ffff00);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s;
+    position: relative;
+    box-shadow: 0 0 20px #ff6b00, 0 0 40px #ff6b00;
+}
+
+.flame.lit {
+    opacity: 1;
+    transform: scale(1);
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { 
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+    25% { 
+        transform: scale(0.95) translateY(2px);
+        opacity: 0.9;
+    }
+    50% { 
+        transform: scale(1.05) translateY(-2px);
+        opacity: 1;
+    }
+    75% { 
+        transform: scale(0.98) translateY(1px);
+        opacity: 0.95;
+    }
+}
+
+.wick {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 15px;
+    background: #333;
+    border-radius: 1px;
+}
+
+.candle-body {
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(to bottom, #c41e3a, #a01729);
+    border-radius: 5px 5px 10px 10px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.candle:nth-child(2) .candle-body {
+    background: linear-gradient(to bottom, #165b33, #0d3d22);
+}
+
+.candle:nth-child(3) .candle-body {
+    background: linear-gradient(to bottom, #ffd700, #daa520);
+}
+
+.candle:nth-child(4) .candle-body {
+    background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+}
+
+.candle:nth-child(5) .candle-body {
+    background: linear-gradient(to bottom, #c41e3a, #a01729);
+}
+
+.wax-drip {
+    position: absolute;
+    width: 8px;
+    height: 20px;
+    background: inherit;
+    border-radius: 0 0 50% 50%;
+    opacity: 0.8;
+}
+
+.drip1 { top: 20px; left: 5px; }
+.drip2 { top: 40px; right: 8px; height: 15px; }
+.drip3 { top: 60px; left: 10px; height: 18px; }
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#encenderTodas {
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    color: #333;
+}
+
+#apagarTodas {
+    background: linear-gradient(135deg, #555, #333);
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.decorations {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.3;
+    animation: float 3s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.star { top: 10%; left: 10%; animation-delay: 0s; }
+.tree { top: 15%; right: 10%; animation-delay: 1s; }
+.gift { bottom: 15%; left: 8%; animation-delay: 0.5s; }
+.bell { bottom: 20%; right: 12%; animation-delay: 1.5s; }
